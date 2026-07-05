@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment / API keys
+.env
+.env.local
+.env.*.local
+
+# Downloaded & processed media
+server/storage/
+*.mp4
+*.webm
+*.mkv
+*.avi
+*.mov
+*.flv
+*.mp3
+*.wav
+*.m4a
+*.aac
+
+# Logs
+*.log

@@ -1,0 +1,17 @@
+{
+  "name": "web-clipper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClipForge - AI video clipping app (OpusClip-style): turn long videos into viral short clips",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
