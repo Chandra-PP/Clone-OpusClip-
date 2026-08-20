@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { run } from "../lib/exec.js";
-import { FFMPEG } from "./media.js";
+import { FFMPEG, h264Args } from "./media.js";
 import { sanitizeGoals } from "./focusAnalyzeAI.js";
 import {
   GEMINI_API_KEY,
@@ -191,7 +191,7 @@ export async function analyzeGoalsGemini(sourceFile, duration, { videoTitle, use
     await run(FFMPEG, [
       "-y", "-i", sourceFile, "-an",
       "-vf", "scale=-2:360", "-r", "5",
-      "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-movflags", "+faststart",
+      ...h264Args(30), "-movflags", "+faststart",
       small,
     ]);
     onProgress?.(15);

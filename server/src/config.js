@@ -148,7 +148,7 @@ export const YTDLP_COOKIES_FROM_BROWSER = (process.env.YTDLP_COOKIES_FROM_BROWSE
 //
 // -- Perekaman layar (ffmpeg gdigrab) --
 export const CAP_FPS = Number(process.env.CAP_FPS || 20);
-export const CAP_PRESET = process.env.CAP_PRESET || "veryfast"; // preset x264 (ultrafast..medium)
+export const CAP_PRESET = process.env.CAP_PRESET || "veryfast"; // preset NVENC (p1..p7) atau nama x264 (ultrafast..slow, dipetakan otomatis)
 export const CAP_CRF = Number(process.env.CAP_CRF || 23);
 export const CAP_SEGMENT_SECONDS = Math.max(1, Number(process.env.CAP_SEGMENT_SECONDS || 2));
 // Berapa detik riwayat (buffer bergulir) yang disimpan sebelum dibuang janitor.

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { run } from "../lib/exec.js";
-import { FFMPEG, makeThumbnail } from "./media.js";
+import { FFMPEG, h264Args, makeThumbnail } from "./media.js";
 import { buildAss, FONT_FILE } from "./captions.js";
 import {
   REELS_FG_HEIGHT,
@@ -190,9 +190,7 @@ export async function renderPortraitSegment({
     "-filter_complex", chain,
     "-map", "[v]",
     "-map", "0:a?",
-    "-c:v", "libx264",
-    "-preset", "veryfast",
-    "-crf", "21",
+    ...h264Args(21),
     "-c:a", "aac",
     "-b:a", "128k",
     "-movflags", "+faststart",

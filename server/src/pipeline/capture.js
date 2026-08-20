@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import ffmpegPath from "ffmpeg-static";
 import { run } from "../lib/exec.js";
+import { nvencPreset } from "./media.js";
 import { getBufferDir } from "../lib/sessions.js";
 import {
   CAP_FPS,
@@ -39,9 +40,11 @@ export function buildCaptureArgs({ captureMode, windowTitle, audioDevice, buffer
   args.push(
     "-map", "0:v:0",
     ...(hasAudio ? ["-map", "1:a:0"] : []),
-    "-c:v", "libx264",
-    "-preset", CAP_PRESET,
-    "-crf", String(CAP_CRF),
+    "-c:v", "h264_nvenc",
+    "-preset", nvencPreset(CAP_PRESET),
+    "-rc", "vbr",
+    "-cq", String(CAP_CRF),
+    "-b:v", "0",
     "-pix_fmt", "yuv420p",
     "-g", String(CAP_FPS * 2),
     ...(hasAudio ? ["-c:a", "aac", "-b:a", "128k"] : []),

@@ -22,9 +22,10 @@ Aplikasi web untuk mengubah video panjang (YouTube, Twitch, atau upload) menjadi
 
 | Kebutuhan | Cara dapat |
 |---|---|
+| **GPU NVIDIA (CUDA)** | **Wajib** — transkripsi Whisper & render video (NVENC) berjalan di GPU. Pastikan driver NVIDIA terbaru terpasang |
 | Node.js 18+ | https://nodejs.org |
 | Python 3.10+ | `winget install Python.Python.3.12` |
-| faster-whisper | `pip install faster-whisper` |
+| faster-whisper + runtime CUDA | `pip install faster-whisper nvidia-cublas-cu12 nvidia-cudnn-cu12` |
 | FFmpeg & yt-dlp | **Otomatis** terunduh saat `npm install` (via ffmpeg-static & youtube-dl-exec) |
 | API key Anthropic (opsional) | https://platform.claude.com — untuk kualitas deteksi highlight terbaik |
 

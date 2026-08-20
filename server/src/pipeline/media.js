@@ -7,6 +7,36 @@ import { run } from "../lib/exec.js";
 export const FFMPEG = ffmpegPath;
 export const FFPROBE = ffprobe.path;
 
+/**
+ * Argumen encoder H.264 GPU (NVENC). `cq` adalah padanan -crf pada libx264
+ * (makin kecil makin bagus, rentang wajar 19-32).
+ */
+export function h264Args(cq = 21) {
+  return [
+    "-c:v", "h264_nvenc",
+    "-preset", "p4",
+    "-rc", "vbr",
+    "-cq", String(cq),
+    "-b:v", "0",
+    "-pix_fmt", "yuv420p",
+  ];
+}
+
+/** Petakan nama preset x264 (ultrafast..slow) ke preset NVENC (p1..p7). */
+export function nvencPreset(preset) {
+  if (/^p[1-7]$/.test(preset)) return preset;
+  const map = {
+    ultrafast: "p1",
+    superfast: "p2",
+    veryfast: "p3",
+    faster: "p4",
+    fast: "p5",
+    medium: "p6",
+    slow: "p7",
+  };
+  return map[preset] || "p4";
+}
+
 /** Durasi media dalam detik. */
 export async function getDuration(file) {
   const { stdout } = await run(FFPROBE, [

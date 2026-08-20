@@ -52,8 +52,10 @@ export async function transcribe(audioFile, durationSeconds, onProgress) {
   const python = await findPython();
   if (!python) {
     throw new Error(
-      "Whisper lokal belum siap. Install Python lalu jalankan: pip install faster-whisper " +
-      "(atau set PYTHON_PATH di server/.env ke python.exe yang sudah punya faster-whisper)."
+      "Whisper lokal belum siap. Install Python lalu jalankan: " +
+      "pip install faster-whisper nvidia-cublas-cu12 nvidia-cudnn-cu12 " +
+      "(atau set PYTHON_PATH di server/.env ke python.exe yang sudah punya faster-whisper). " +
+      "Butuh GPU NVIDIA (CUDA)."
     );
   }
 

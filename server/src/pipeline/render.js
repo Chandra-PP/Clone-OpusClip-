@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { run } from "../lib/exec.js";
-import { FFMPEG, makeThumbnail, makeTitledThumbnail, buildTitleOverlay } from "./media.js";
+import { FFMPEG, h264Args, makeThumbnail, makeTitledThumbnail, buildTitleOverlay } from "./media.js";
 import { buildAss, FONT_FILE } from "./captions.js";
 import { THUMB_TITLE, THUMB_ACCENT, VIDEO_TITLE, VIDEO_TITLE_SECONDS } from "../config.js";
 
@@ -56,9 +56,7 @@ export async function renderClip({ sourceFile, transcript, clip, index, projectD
       "-t", duration.toFixed(3),
       "-i", sourceFile,
       "-vf", vf,
-      "-c:v", "libx264",
-      "-preset", "veryfast",
-      "-crf", "21",
+      ...h264Args(21),
       "-c:a", "aac",
       "-b:a", "128k",
       "-movflags", "+faststart",

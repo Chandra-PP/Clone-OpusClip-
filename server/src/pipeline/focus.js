@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { run } from "../lib/exec.js";
-import { FFMPEG, FFPROBE, makeThumbnail } from "./media.js";
+import { FFMPEG, FFPROBE, h264Args, makeThumbnail } from "./media.js";
 import {
   FOCUS_ANALYZE_FPS,
   FOCUS_ANALYZE_WIDTH,
@@ -301,9 +301,7 @@ export async function renderFocusClip({
     "-t", duration.toFixed(3),
     "-i", sourceFile,
     "-vf", vf,
-    "-c:v", "libx264",
-    "-preset", "veryfast",
-    "-crf", "21",
+    ...h264Args(21),
     "-c:a", "aac",
     "-b:a", "128k",
     "-movflags", "+faststart",
